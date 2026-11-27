@@ -47,7 +47,7 @@ cd CLIP-Enhanced-DF-GAN/code/
 ## Training
 
 ```
-cd DF-GAN/code/
+cd CLIP-Enhanced-DF-GAN/code/
 ```
 
 ### Train the DF-GAN model
@@ -92,18 +92,26 @@ cd CLIP-Enhanced-DF-GAN/code/
 
 ## 📈 Evaluation Summary
 
-We evaluate our CLIP-enhanced DF-GAN model using both **FID** (Fréchet Inception Distance) and **CLIP Score** to assess image quality and semantic alignment. Experiments were conducted on the CUB dataset.
+We evaluate the CLIP-enhanced DF-GAN with two metrics: **FID** (Fréchet Inception Distance) for image quality and **CLIP Score** for text-image semantic alignment. Experiments were run on the CUB birds dataset.
 
-| Dataset | Metric       | Original DF-GAN | Best Score (CLIP-enhanced) | Epoch | λ<sub>CLIP</sub> |
-| ------- | ------------ | --------------- | -------------------------- | ----- | ---------------- |
-| **CUB** | FID ↓        | 12.23           | **12.71**                  | 1355  | 0.01             |
-|         | CLIP Score ↑ | 28.54           | **29.11**                  | 1350  | 0.01             |
+| Dataset | Metric       | Baseline DF-GAN | CLIP-enhanced (best epoch) | Epoch | λ<sub>CLIP</sub> | Change      |
+| ------- | ------------ | --------------- | -------------------------- | ----- | ---------------- | ----------- |
+| **CUB** | FID ↓        | **12.23**       | 12.71                      | 1355  | 0.01             | +0.48 (worse)  |
+|         | CLIP Score ↑ | 28.54           | **29.11**                  | 1350  | 0.01             | +0.57 (better) |
+
+**Bold** marks the better value for each metric.
+
+### Key finding: alignment vs. fidelity trade-off
+
+- Adding the CLIP loss **improved semantic alignment**: the CLIP score rose from 28.54 to 29.11, meaning generated images match their text descriptions more closely. This was the goal of the thesis.
+- This came with a **small cost in visual fidelity**: FID increased slightly from 12.23 to 12.71. Pushing the generator towards what CLIP rewards can pull it slightly away from the distribution of real images.
+- A small CLIP loss weight (λ<sub>CLIP</sub> = 0.01) gave the best balance between the two.
 
 > **Notes:**
 >
 > - Lower FID indicates better visual fidelity.
 > - Higher CLIP score indicates stronger semantic alignment between text and image.
-> - The CLIP Score is reported on a **logit scale** (i.e., raw cosine similarity logits from the CLIP model), which is why values typically fall in the 18–30 range.
+> - The CLIP Score is reported on a **logit scale** (scaled cosine similarity from the CLIP model), which is why values typically fall in the 18 to 30 range.
 
 ### Original DF-GAN Benchmark Results
 
